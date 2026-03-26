@@ -1,0 +1,1439 @@
+<!--
+  ============================================================
+  DECISÕES DE DESIGN — Monteiro, Bastos & Duarte Advogados
+  ============================================================
+
+  PALETA DE CORES:
+  - Base escura: #0B1120 (navy profundo) e #111827 (grafite escuro)
+    → Navy transmite autoridade institucional sem a frieza do preto puro.
+      Grafite cria camadas visuais e profundidade entre seções.
+  - Superfícies: #1A2332 (card/elevação) e #0F1923 (fundo alternativo)
+    → Variações sutis evitam monotonia e criam hierarquia espacial.
+  - Acento: #C9A96E (champagne/dourado discreto)
+    → Usado apenas em linhas divisórias, micro-detalhes e hovers.
+      Champagne é mais sofisticado que dourado puro — menos cafona,
+      mais haute couture. Aplicado como tempero, nunca como base.
+  - Texto: #F1F0EB (off-white quente) e #94A3B8 (cinza-azulado)
+    → Off-white quente evita o contraste agressivo do branco puro
+      contra navy. O cinza-azulado funciona para texto secundário
+      mantendo legibilidade (ratio > 4.5:1 contra #0B1120).
+
+  TIPOGRAFIA:
+  - Heading: Cormorant Garamond (serif)
+    → Elegância clássica com proporções modernas. As hastes finas
+      e contraste alto remetem a tipografia editorial de luxo.
+      Perfeita para advocacia: tradição sem parecer antiquada.
+  - Body: DM Sans (sans-serif)
+    → Geométrica mas humanista, excelente legibilidade em telas.
+      Não é "genérica de template" como Inter/Poppins, mas mantém
+      neutralidade que deixa a serif brilhar nos títulos.
+
+  TOM VISUAL:
+  A referência é o lobby de um escritório no Itaim Bibi: piso escuro,
+  iluminação indireta, poucos móveis mas cada peça é deliberada.
+  O vazio comunica status. O dourado aparece como uma luminária
+  de mesa ou o puxador de uma porta — nunca como papel de parede.
+  Motion design inspirado em Stripe/Apple: contido, preciso,
+  cada frame justificável. Velocidade lenta = confiança.
+  ============================================================
+-->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monteiro, Bastos & Duarte — Advogados Associados | Assessoria Jurídica Empresarial em Curitiba</title>
+  <meta name="description" content="Assessoria jurídica estratégica para empresas e empresários. Direito societário, tributário e contratual com atuação em Curitiba e todo o Brasil.">
+  <meta property="og:title" content="Monteiro, Bastos & Duarte — Advogados Associados">
+  <meta property="og:description" content="Assessoria jurídica estratégica para empresas e empresários. Atuação em direito societário, tributário e contratual.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="keywords" content="criação de sites, landing page profissional, designer freelancer, sites para empresas, site para escritório de advocacia">
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Monteiro, Bastos & Duarte Advogados Associados",
+    "description": "Assessoria jurídica estratégica para empresas e empresários.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Curitiba",
+      "addressRegion": "PR",
+      "addressCountry": "BR"
+    },
+    "url": "https://mbd.adv.br"
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── Reset & Base ─────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #0B1120;
+      --graphite: #111827;
+      --surface: #1A2332;
+      --surface-alt: #0F1923;
+      --champagne: #C9A96E;
+      --champagne-dim: rgba(201, 169, 110, 0.15);
+      --champagne-glow: rgba(201, 169, 110, 0.06);
+      --text-primary: #F1F0EB;
+      --text-secondary: #94A3B8;
+      --text-tertiary: #64748B;
+      --border: rgba(201, 169, 110, 0.12);
+
+      --font-heading: 'Cormorant Garamond', 'Georgia', serif;
+      --font-body: 'DM Sans', 'Helvetica Neue', sans-serif;
+
+      --ease-elegant: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+      --duration-slow: 1.2s;
+      --duration-medium: 0.8s;
+      --duration-fast: 0.4s;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--navy);
+      color: var(--text-primary);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── Utility ──────────────────────────────────── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 clamp(24px, 5vw, 80px);
+    }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); border: 0;
+    }
+
+    /* ── Reveal Animations ────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity var(--duration-slow) var(--ease-elegant),
+                  transform var(--duration-slow) var(--ease-elegant);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-line {
+      width: 0;
+      transition: width 1.6s var(--ease-elegant);
+    }
+    .reveal-line.visible {
+      width: 100%;
+    }
+    .reveal-text {
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 1.4s var(--ease-elegant);
+    }
+    .reveal-text.visible {
+      clip-path: inset(0 0% 0 0) !important;
+    }
+
+    /* Staggered children */
+    .stagger > * { transition-delay: calc(var(--i, 0) * 180ms); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal-text { opacity: 1; transform: none; clip-path: none; transition: none; }
+      .reveal-line { width: 100%; transition: none; }
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    /* ── Navigation ───────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 24px 0;
+      transition: background var(--duration-fast) var(--ease-smooth),
+                  padding var(--duration-fast) var(--ease-smooth);
+    }
+    .nav.scrolled {
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-brand {
+      font-family: var(--font-heading);
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+    .nav-brand span { color: var(--champagne); }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color var(--duration-fast) var(--ease-smooth);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 1px;
+      background: var(--champagne);
+      transition: width 0.6s var(--ease-elegant);
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-toggle {
+      display: none;
+      background: none; border: none;
+      cursor: pointer; padding: 8px;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 24px; height: 1.5px;
+      background: var(--text-primary);
+      margin: 6px 0;
+      transition: all 0.3s var(--ease-smooth);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: block; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        background: rgba(11, 17, 32, 0.97);
+        backdrop-filter: blur(20px);
+        padding: 32px clamp(24px, 5vw, 80px);
+        gap: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    /* ── Hero ─────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 0 80px;
+    }
+
+    /* Geometric background — abstract line pattern */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-bg .line {
+      position: absolute;
+      background: var(--champagne);
+      opacity: 0.04;
+    }
+    .hero-bg .line-h1 { top: 25%; left: 0; right: 0; height: 1px; }
+    .hero-bg .line-h2 { top: 65%; left: 0; right: 0; height: 1px; }
+    .hero-bg .line-v1 { top: 0; bottom: 0; left: 15%; width: 1px; }
+    .hero-bg .line-v2 { top: 0; bottom: 0; right: 20%; width: 1px; }
+    .hero-bg .circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 169, 110, 0.06);
+    }
+    .hero-bg .circle-1 {
+      width: 600px; height: 600px;
+      top: -200px; right: -100px;
+    }
+    .hero-bg .circle-2 {
+      width: 400px; height: 400px;
+      bottom: -100px; left: -150px;
+    }
+
+    /* Animated golden line that draws on load */
+    .hero-golden-line {
+      position: absolute;
+      top: 50%;
+      right: 8%;
+      width: 1px;
+      height: 0;
+      background: linear-gradient(to bottom, transparent, var(--champagne), transparent);
+      opacity: 0.2;
+      animation: drawLine 3s var(--ease-elegant) 0.8s forwards;
+    }
+    @keyframes drawLine {
+      to { height: 60vh; transform: translateY(-50%); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      font-weight: 500;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 40px; height: 1px;
+      background: var(--champagne);
+      display: block;
+    }
+
+    .hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(42px, 6.5vw, 82px);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 40px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--champagne);
+      font-weight: 300;
+    }
+
+    .hero-body {
+      font-size: clamp(16px, 1.5vw, 19px);
+      color: var(--text-secondary);
+      max-width: 540px;
+      line-height: 1.8;
+      margin-bottom: 56px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      text-decoration: none;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--champagne);
+      transition: gap 0.6s var(--ease-elegant), border-color 0.4s var(--ease-smooth);
+    }
+    .hero-cta:hover { gap: 24px; }
+    .hero-cta svg {
+      width: 20px; height: 20px;
+      transition: transform 0.6s var(--ease-elegant);
+    }
+    .hero-cta:hover svg { transform: translateX(4px); }
+
+    .hero-meta {
+      position: absolute;
+      bottom: 60px;
+      right: clamp(24px, 5vw, 80px);
+      display: flex;
+      gap: 48px;
+      z-index: 2;
+    }
+    .hero-meta-item {
+      text-align: right;
+    }
+    .hero-meta-number {
+      font-family: var(--font-heading);
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 300;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+    .hero-meta-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-top: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-meta {
+        position: relative;
+        bottom: auto; right: auto;
+        margin-top: 64px;
+        gap: 32px;
+      }
+      .hero-meta-item { text-align: left; }
+    }
+
+    /* ── Section Divider ──────────────────────────── */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border), transparent);
+      margin: 0 auto;
+      max-width: 1200px;
+    }
+
+    /* ── About Section ────────────────────────────── */
+    .about {
+      padding: clamp(80px, 12vw, 160px) 0;
+      background: var(--graphite);
+      position: relative;
+    }
+    .about::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 200px;
+      background: linear-gradient(to bottom, var(--navy), var(--graphite));
+      pointer-events: none;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: clamp(40px, 6vw, 100px);
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-label {
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      font-weight: 500;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .about-label::before {
+      content: '';
+      width: 24px; height: 1px;
+      background: var(--champagne);
+    }
+
+    .about h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .about-text {
+      font-size: clamp(15px, 1.3vw, 17px);
+      color: var(--text-secondary);
+      line-height: 1.9;
+    }
+    .about-text p + p { margin-top: 24px; }
+
+    /* Decorative element: thin champagne vertical rule between columns */
+    .about-grid::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      left: calc(42% - 1px);
+      width: 1px;
+      background: linear-gradient(to bottom, transparent 10%, var(--border) 50%, transparent 90%);
+    }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-grid::after { display: none; }
+    }
+
+    /* ── Práticas (Áreas de Atuação) ──────────────── */
+    .practices {
+      padding: clamp(80px, 12vw, 160px) 0;
+      background: var(--navy);
+      position: relative;
+    }
+
+    .practices-header {
+      margin-bottom: clamp(60px, 8vw, 100px);
+      max-width: 600px;
+    }
+
+    .practice-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: clamp(24px, 4vw, 60px);
+      align-items: start;
+      padding: clamp(40px, 5vw, 64px) 24px;
+      border-top: 1px solid var(--border);
+      position: relative;
+      transition: background 0.6s var(--ease-smooth);
+    }
+    .practice-item:last-child {
+      border-bottom: 1px solid var(--border);
+    }
+    .practice-item:hover {
+      background: var(--champagne-glow);
+    }
+
+    .practice-number {
+      font-family: var(--font-heading);
+      font-size: clamp(14px, 1.5vw, 16px);
+      color: var(--champagne);
+      font-weight: 400;
+      padding-top: 4px;
+      min-width: 30px;
+    }
+
+    .practice-content h3 {
+      font-family: var(--font-heading);
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 400;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    .practice-content p {
+      font-size: clamp(14px, 1.2vw, 16px);
+      color: var(--text-secondary);
+      max-width: 560px;
+      line-height: 1.8;
+    }
+
+    .practice-arrow {
+      width: 40px; height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.4s var(--ease-smooth),
+                  background 0.4s var(--ease-smooth);
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+    .practice-arrow svg {
+      width: 16px; height: 16px;
+      color: var(--text-tertiary);
+      transition: color 0.4s var(--ease-smooth), transform 0.4s var(--ease-elegant);
+    }
+    .practice-item:hover .practice-arrow {
+      border-color: var(--champagne);
+      background: var(--champagne-dim);
+    }
+    .practice-item:hover .practice-arrow svg {
+      color: var(--champagne);
+      transform: translateX(2px);
+    }
+
+    @media (max-width: 768px) {
+      .practice-item {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .practice-number { display: none; }
+      .practice-arrow { display: none; }
+    }
+
+    /* ── Filosofia (quote section) ────────────────── */
+    .philosophy {
+      padding: clamp(100px, 14vw, 200px) 0;
+      background: var(--surface-alt);
+      position: relative;
+      text-align: center;
+      overflow: hidden;
+    }
+    .philosophy::before,
+    .philosophy::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      height: 120px;
+      pointer-events: none;
+    }
+    .philosophy::before {
+      top: 0;
+      background: linear-gradient(to bottom, var(--navy), var(--surface-alt));
+    }
+    .philosophy::after {
+      bottom: 0;
+      background: linear-gradient(to top, var(--graphite), var(--surface-alt));
+    }
+
+    /* Large decorative quotation mark */
+    .philosophy-mark {
+      font-family: var(--font-heading);
+      font-size: clamp(120px, 20vw, 240px);
+      color: var(--champagne);
+      opacity: 0.06;
+      line-height: 0.6;
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .philosophy blockquote {
+      font-family: var(--font-heading);
+      font-size: clamp(24px, 3.5vw, 44px);
+      font-weight: 300;
+      line-height: 1.4;
+      color: var(--text-primary);
+      max-width: 850px;
+      margin: 0 auto 40px;
+      position: relative;
+      z-index: 1;
+      font-style: italic;
+    }
+
+    .philosophy cite {
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-style: normal;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Credibilidade (Social Proof) ─────────────── */
+    .credibility {
+      padding: clamp(80px, 12vw, 160px) 0;
+      background: var(--graphite);
+    }
+
+    .credibility-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 80px);
+    }
+
+    .testimonial {
+      padding: clamp(32px, 4vw, 48px);
+      border-left: 1px solid var(--champagne);
+      position: relative;
+    }
+    .testimonial p {
+      font-size: clamp(15px, 1.3vw, 17px);
+      color: var(--text-secondary);
+      line-height: 1.85;
+      font-style: italic;
+      margin-bottom: 28px;
+    }
+    .testimonial-author {
+      font-size: 14px;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+    .testimonial-role {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 768px) {
+      .credibility-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Contato (escritório) ─────────────────────── */
+    .contact {
+      padding: clamp(80px, 12vw, 160px) 0;
+      background: var(--navy);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: clamp(40px, 6vw, 100px);
+      align-items: start;
+    }
+
+    .contact h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+    }
+    .contact h2 em {
+      font-style: italic;
+      color: var(--champagne);
+    }
+
+    .contact-body {
+      font-size: clamp(15px, 1.2vw, 17px);
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 36px;
+      border: 1px solid var(--champagne);
+      background: transparent;
+      color: var(--champagne);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.5s var(--ease-smooth),
+                  color 0.5s var(--ease-smooth);
+    }
+    .contact-btn:hover {
+      background: var(--champagne);
+      color: var(--navy);
+    }
+    .contact-btn svg {
+      width: 16px; height: 16px;
+    }
+
+    .contact-details {
+      padding-top: 20px;
+    }
+    .contact-detail {
+      margin-bottom: 32px;
+    }
+    .contact-detail-label {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 8px;
+    }
+    .contact-detail-value {
+      font-size: clamp(15px, 1.3vw, 17px);
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    .contact-detail-value a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .contact-detail-value a:hover {
+      color: var(--champagne);
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Transition to Freelancer Layer ───────────── */
+    .transition-zone {
+      padding: clamp(60px, 8vw, 100px) 0 0;
+      background: var(--navy);
+      text-align: center;
+      position: relative;
+    }
+    .transition-line {
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, var(--champagne), transparent);
+      margin: 0 auto 48px;
+      opacity: 0.3;
+    }
+    .transition-text {
+      font-family: var(--font-heading);
+      font-size: clamp(14px, 1.5vw, 17px);
+      color: var(--text-tertiary);
+      letter-spacing: 0.06em;
+      font-weight: 300;
+    }
+
+    /* ── Freelancer CTA (Camada 2) ────────────────── */
+    .freelancer {
+      padding: clamp(80px, 10vw, 140px) 0 clamp(60px, 8vw, 100px);
+      background: linear-gradient(to bottom, var(--navy), #080D18);
+      position: relative;
+    }
+
+    .freelancer-content {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .freelancer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 20px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 40px;
+    }
+    .freelancer-badge .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--champagne);
+    }
+
+    .freelancer h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(30px, 4.5vw, 56px);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 28px;
+    }
+    .freelancer h2 em {
+      font-style: italic;
+      color: var(--champagne);
+    }
+
+    .freelancer-body {
+      font-size: clamp(15px, 1.3vw, 18px);
+      color: var(--text-secondary);
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+
+    .freelancer-services {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin: 36px 0 48px;
+    }
+    .freelancer-services span {
+      padding: 8px 20px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+      transition: border-color 0.4s, color 0.4s;
+    }
+    .freelancer-services span:hover {
+      border-color: var(--champagne);
+      color: var(--text-primary);
+    }
+
+    .freelancer-ctas {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 40px;
+      background: var(--champagne);
+      color: var(--navy);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.4s var(--ease-smooth),
+                  transform 0.3s var(--ease-elegant);
+    }
+    .btn-primary:hover {
+      background: #D4B87A;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 40px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.4s, color 0.4s;
+    }
+    .btn-secondary:hover {
+      border-color: var(--champagne);
+      color: var(--text-primary);
+    }
+
+    .freelancer-signature {
+      font-size: 14px;
+      color: var(--text-tertiary);
+      letter-spacing: 0.02em;
+    }
+    .freelancer-signature strong {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* ── Footer ───────────────────────────────────── */
+    footer {
+      padding: 40px 0;
+      background: #080D18;
+      border-top: 1px solid var(--border);
+    }
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    footer p {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      letter-spacing: 0.04em;
+    }
+    footer a {
+      color: var(--text-tertiary);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    footer a:hover { color: var(--champagne); }
+
+    /* ── Parallax layers (subtle) ─────────────────── */
+    .parallax-element {
+      will-change: transform;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAVIGATION ═══ -->
+  <nav class="nav" role="navigation" aria-label="Navegação principal">
+    <div class="container">
+      <a href="#" class="nav-brand" aria-label="Monteiro, Bastos & Duarte — página inicial">MB<span>&</span>D</a>
+      <ul class="nav-links" role="list">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#atuacao">Atuação</a></li>
+        <li><a href="#depoimentos">Resultados</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <header class="hero" id="inicio">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="line line-h1"></div>
+      <div class="line line-h2"></div>
+      <div class="line line-v1"></div>
+      <div class="line line-v2"></div>
+      <div class="circle circle-1"></div>
+      <div class="circle circle-2"></div>
+    </div>
+    <div class="hero-golden-line" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow reveal" style="--i:0">Monteiro, Bastos & Duarte Advogados</div>
+        <h1>
+          <span class="reveal">Quando o patrimônio</span><br>
+          <span class="reveal" style="transition-delay: 0.3s">é real, o risco</span><br>
+          <span class="reveal" style="transition-delay: 0.6s">não pode ser <em>abstrato</em></span>
+        </h1>
+        <p class="hero-body reveal" style="--i:3">
+          Assessoria jurídica para empresários que precisam de respostas
+          concretas — não de pareceres que ninguém lê. Atuação estratégica
+          em direito societário, tributário e contratual desde 2003.
+        </p>
+        <a href="#contato" class="hero-cta reveal" style="--i:4">
+          Fale com um sócio
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="hero-meta reveal" style="--i:5">
+        <div class="hero-meta-item">
+          <div class="hero-meta-number">21</div>
+          <div class="hero-meta-label">Anos de atuação</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-number">400+</div>
+          <div class="hero-meta-label">Empresas atendidas</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-number">1.2bi</div>
+          <div class="hero-meta-label">Em operações assessoradas</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="section-divider"></div>
+
+  <!-- ═══ SOBRE ═══ -->
+  <section class="about" id="sobre" aria-label="Sobre o escritório">
+    <div class="container">
+      <div class="about-grid">
+        <div class="reveal stagger">
+          <div class="about-label" style="--i:0">O escritório</div>
+          <h2 style="--i:1">
+            Construído para resolver o que outros escritórios transformam em processo eterno
+          </h2>
+        </div>
+        <div class="about-text reveal stagger">
+          <p style="--i:0">
+            O MB&D nasceu da frustração de três sócios que cansaram de ver empresários
+            tratados como número de pasta. Desde o primeiro dia, a premissa foi simples:
+            o cliente precisa entender o que está acontecendo, o que pode acontecer, e
+            quanto isso custa — antes de assinar qualquer coisa.
+          </p>
+          <p style="--i:1">
+            Hoje, com uma equipe de 28 advogados distribuídos entre Curitiba e São Paulo,
+            atendemos operações que vão de reestruturações societárias de grupos familiares
+            a disputas tributárias que definem se uma empresa continua operando ou fecha as portas.
+          </p>
+          <p style="--i:2">
+            Não somos o maior escritório. Somos o que resolve.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ÁREAS DE ATUAÇÃO ═══ -->
+  <section class="practices" id="atuacao" aria-label="Áreas de atuação">
+    <div class="container">
+      <div class="practices-header reveal stagger">
+        <div class="about-label" style="--i:0">Atuação</div>
+        <h2 style="--i:1; font-family: var(--font-heading); font-size: clamp(32px, 4vw, 48px); font-weight: 300; color: var(--text-primary);">
+          Quatro frentes. Profundidade real em cada uma.
+        </h2>
+      </div>
+
+      <div class="practice-item reveal" style="--i:0">
+        <div class="practice-number">01</div>
+        <div class="practice-content">
+          <h3>Direito Societário</h3>
+          <p>
+            Fusões, cisões, acordos de sócios, governança corporativa e as crises
+            que nenhum contrato social previu. Atuamos na estruturação de sociedades
+            e na resolução de conflitos entre sócios — antes que virem litígio.
+          </p>
+        </div>
+        <div class="practice-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </div>
+      </div>
+
+      <div class="practice-item reveal" style="--i:1">
+        <div class="practice-number">02</div>
+        <div class="practice-content">
+          <h3>Planejamento Tributário</h3>
+          <p>
+            Estruturação fiscal para operações reais — não teses agressivas que
+            geram auto de infração dois anos depois. Holdings patrimoniais,
+            reorganizações e defesa em contencioso administrativo e judicial.
+          </p>
+        </div>
+        <div class="practice-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </div>
+      </div>
+
+      <div class="practice-item reveal" style="--i:2">
+        <div class="practice-number">03</div>
+        <div class="practice-content">
+          <h3>Contratos Empresariais</h3>
+          <p>
+            Da due diligence à assinatura: contratos de M&A, joint ventures,
+            franquias, distribuição, e os instrumentos do dia-a-dia que protegem
+            (ou destroem) empresas dependendo de como são redigidos.
+          </p>
+        </div>
+        <div class="practice-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </div>
+      </div>
+
+      <div class="practice-item reveal" style="--i:3">
+        <div class="practice-number">04</div>
+        <div class="practice-content">
+          <h3>Contencioso Estratégico</h3>
+          <p>
+            Quando a negociação falha, a execução no contencioso precisa ser
+            cirúrgica. Atuamos em arbitragens, ações de responsabilidade de
+            administradores, recuperações judiciais e disputas de grande valor.
+          </p>
+        </div>
+        <div class="practice-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FILOSOFIA ═══ -->
+  <section class="philosophy" aria-label="Filosofia do escritório">
+    <div class="container">
+      <div class="philosophy-mark reveal" aria-hidden="true">"</div>
+      <blockquote class="reveal">
+        Nosso trabalho começa onde o juridiquês termina.
+        Se o cliente não entende a solução, ela não serve.
+      </blockquote>
+      <cite class="reveal">— Ricardo Monteiro, sócio-fundador</cite>
+    </div>
+  </section>
+
+  <!-- ═══ DEPOIMENTOS / CREDIBILIDADE ═══ -->
+  <section class="credibility" id="depoimentos" aria-label="Depoimentos de clientes">
+    <div class="container">
+      <div class="about-label reveal" style="margin-bottom: 60px;">Quem trabalha conosco</div>
+      <div class="credibility-grid">
+        <div class="testimonial reveal">
+          <p>
+            "Trocamos de escritório depois de cinco anos porque os pareceres chegavam
+            tarde e incompreensíveis. Com o MB&D, pela primeira vez eu entendi cada
+            risco de uma aquisição antes de sentar na mesa de negociação."
+          </p>
+          <div class="testimonial-author">Carolina M.</div>
+          <div class="testimonial-role">CEO, grupo de logística — 340 colaboradores</div>
+        </div>
+        <div class="testimonial reveal" style="--i:1">
+          <p>
+            "O planejamento tributário que fizeram para nossa holding economizou o
+            equivalente a dois anos de honorários nos primeiros oito meses. Números
+            reais, não promessas."
+          </p>
+          <div class="testimonial-author">Fernando T.</div>
+          <div class="testimonial-role">Diretor financeiro, indústria alimentícia</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ═══ CONTATO DO ESCRITÓRIO ═══ -->
+  <section class="contact" id="contato" aria-label="Contato">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="reveal stagger">
+          <div class="about-label" style="--i:0">Contato</div>
+          <h2 style="--i:1">
+            O próximo passo é uma <em>conversa</em>
+          </h2>
+          <p class="contact-body" style="--i:2">
+            Cada empresa tem uma história, uma estrutura e um conjunto de riscos
+            único. Preferimos ouvir antes de propor — a primeira reunião é sem
+            compromisso e sem juridiquês.
+          </p>
+          <a href="#contato" class="contact-btn reveal" style="--i:3">
+            Agendar reunião
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+        <div class="contact-details reveal stagger">
+          <div class="contact-detail" style="--i:0">
+            <div class="contact-detail-label">Endereço</div>
+            <div class="contact-detail-value">
+              Rua Comendador Araújo, 499 — 12º andar<br>
+              Batel, Curitiba — PR
+            </div>
+          </div>
+          <div class="contact-detail" style="--i:1">
+            <div class="contact-detail-label">Telefone</div>
+            <div class="contact-detail-value">
+              <a href="tel:+554132001000">(41) 3200-1000</a>
+            </div>
+          </div>
+          <div class="contact-detail" style="--i:2">
+            <div class="contact-detail-label">E-mail</div>
+            <div class="contact-detail-value">
+              <a href="mailto:contato@mbd.adv.br">contato@mbd.adv.br</a>
+            </div>
+          </div>
+          <div class="contact-detail" style="--i:3">
+            <div class="contact-detail-label">Horário</div>
+            <div class="contact-detail-value">
+              Segunda a sexta, 9h às 18h
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TRANSIÇÃO: CAMADA 1 → CAMADA 2 ═══ -->
+  <!-- Essa transição é deliberadamente suave — o tom muda sem quebra visual -->
+  <div class="transition-zone" aria-hidden="true">
+    <div class="container">
+      <div class="transition-line reveal"></div>
+      <p class="transition-text reveal">
+        Esta página é uma demonstração real do meu trabalho.
+      </p>
+    </div>
+  </div>
+
+  <!-- ═══ CAMADA 2 — FREELANCER CTA ═══ -->
+  <section class="freelancer" id="freelancer" aria-label="Sobre o designer">
+    <div class="container">
+      <div class="freelancer-content">
+        <div class="freelancer-badge reveal">
+          <span class="dot"></span>
+          Disponível para projetos
+        </div>
+
+        <h2 class="reveal">
+          Gostou desta página?<br>
+          Eu faço isso para o <em>seu</em> negócio.
+        </h2>
+
+        <p class="freelancer-body reveal">
+          Tudo o que você viu aqui — o design, a copy, o motion, a responsividade,
+          o SEO — é exatamente o que eu entrego para cada cliente. Não uso templates.
+          Cada projeto é construído do zero, pensado para comunicar autoridade e
+          converter visitantes em contatos reais.
+        </p>
+        <p class="freelancer-body reveal">
+          Landing pages, sites institucionais e interfaces que fazem seu negócio
+          parecer tão sério quanto ele realmente é.
+        </p>
+
+        <div class="freelancer-services reveal">
+          <span>Landing Pages</span>
+          <span>Sites Institucionais</span>
+          <span>UI/UX Design</span>
+          <span>Front-end</span>
+          <span>SEO & Copy</span>
+        </div>
+
+        <div class="freelancer-ctas reveal">
+          <a href="https://wa.me/5541999603058" class="btn-primary" target="_blank" rel="noopener">
+            Chamar no WhatsApp
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="mailto:mateus.somos@gmail.com" class="btn-secondary">
+            Enviar e-mail
+          </a>
+        </div>
+
+        <p class="freelancer-signature reveal">
+          <strong>Mateus</strong> · Designer & Desenvolvedor · Curitiba, PR
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="container">
+      <p>Página-demonstração criada por <a href="#freelancer">Mateus</a> · Curitiba, PR</p>
+      <p>MB&D é um escritório fictício. Esta página é um case de portfólio.</p>
+    </div>
+  </footer>
+
+  <!-- ═══ JAVASCRIPT ═══ -->
+  <script>
+    // ── Intersection Observer for reveal animations ──
+    (function() {
+      'use strict';
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // Reveal on scroll
+      const observerOptions = {
+        threshold: 0.15,
+        rootMargin: '0px 0px -60px 0px'
+      };
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.reveal, .reveal-text, .reveal-line').forEach(el => {
+        revealObserver.observe(el);
+      });
+
+      // ── Nav scroll effect ──
+      const nav = document.querySelector('.nav');
+      let lastScroll = 0;
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (y > 80) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+        lastScroll = y;
+      }, { passive: true });
+
+      // ── Mobile menu toggle ──
+      const toggle = document.querySelector('.nav-toggle');
+      const links = document.querySelector('.nav-links');
+      toggle.addEventListener('click', () => {
+        const open = links.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open);
+      });
+
+      // Close menu on link click
+      links.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+          links.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // ── Subtle parallax on hero elements (desktop only) ──
+      if (!prefersReduced && window.innerWidth > 768) {
+        const heroGoldenLine = document.querySelector('.hero-golden-line');
+        const circle1 = document.querySelector('.circle-1');
+        const circle2 = document.querySelector('.circle-2');
+
+        window.addEventListener('scroll', () => {
+          const y = window.scrollY;
+          if (y < window.innerHeight * 1.5) {
+            const rate = y * 0.15;
+            if (heroGoldenLine) heroGoldenLine.style.transform = `translateY(calc(-50% + ${rate * 0.5}px))`;
+            if (circle1) circle1.style.transform = `translateY(${rate * 0.3}px)`;
+            if (circle2) circle2.style.transform = `translateY(${-rate * 0.2}px)`;
+          }
+        }, { passive: true });
+
+        // ── Subtle cursor interaction on hero ──
+        const hero = document.querySelector('.hero');
+        hero.addEventListener('mousemove', (e) => {
+          const rect = hero.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+          if (circle1) {
+            circle1.style.transform = `translate(${x * 15}px, ${y * 10}px)`;
+          }
+          if (circle2) {
+            circle2.style.transform = `translate(${x * -10}px, ${y * -8}px)`;
+          }
+        });
+      }
+
+      // ── Smooth scroll for anchor links ──
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // ── Counter animation for hero numbers ──
+      function animateCounters() {
+        document.querySelectorAll('.hero-meta-number').forEach(el => {
+          const text = el.textContent.trim();
+          const hasPlus = text.includes('+');
+          const hasBi = text.includes('bi');
+
+          let target;
+          if (hasBi) {
+            target = parseFloat(text);
+          } else {
+            target = parseInt(text.replace(/[^0-9]/g, ''));
+          }
+
+          let current = 0;
+          const increment = hasBi ? 0.05 : Math.ceil(target / 40);
+          const duration = 2000;
+          const stepTime = duration / (target / increment);
+
+          const counter = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+              el.textContent = text; // restore original
+              clearInterval(counter);
+            } else {
+              if (hasBi) {
+                el.textContent = current.toFixed(1) + 'bi';
+              } else {
+                el.textContent = Math.floor(current) + (hasPlus ? '+' : '');
+              }
+            }
+          }, stepTime);
+        });
+      }
+
+      // Run counter animation when hero meta is visible
+      const metaObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setTimeout(animateCounters, 600);
+            metaObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.5 });
+
+      const heroMeta = document.querySelector('.hero-meta');
+      if (heroMeta) metaObserver.observe(heroMeta);
+
+    })();
+  </script>
+</body>
+</html>
